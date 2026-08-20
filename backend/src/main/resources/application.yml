@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: notion-cms-sso
+
+  datasource:
+    url: jdbc:h2:mem:notioncms;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:google-client-id-placeholder}
+            client-secret: ${GOOGLE_CLIENT_SECRET:google-client-secret-placeholder}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/oauth2/callback/{registrationId}"
+          github:
+            client-id: ${GITHUB_CLIENT_ID:github-client-id-placeholder}
+            client-secret: ${GITHUB_CLIENT_SECRET:github-client-secret-placeholder}
+            scope:
+              - read:user
+              - user:email
+            redirect-uri: "{baseUrl}/oauth2/callback/{registrationId}"
+
+notion:
+  token: ${NOTION_TOKEN:}
+  database-id: ${NOTION_DATABASE_ID:}
+  version: "2022-06-28"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:Y291cnNlLWFuZC1yZXN0LWFyZS1qdXN0LWdvb2QtZnJpZW5kcy13aG8taGVscC1lYWNoLW90aGVy}
+    expiration-ms: 86400000
+  oauth2:
+    authorized-redirect-uri: ${AUTH_REDIRECT_URI:http://localhost:5173/oauth2/redirect}
